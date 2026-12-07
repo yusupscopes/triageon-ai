@@ -10,7 +10,8 @@
     "lint": "eslint",
     "format": "prettier --write \"**/*.{ts,tsx}\"",
     "typecheck": "tsc --noEmit",
-    "compare": "node scripts/compare-models.mjs"
+    "compare": "node scripts/compare-models.mjs",
+    "test:classifier": "node scripts/test-classifier.mjs"
   },
   "dependencies": {
     "@ai-sdk/devtools": "^1.0.91",
