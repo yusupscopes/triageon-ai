@@ -11,7 +11,8 @@
     "format": "prettier --write \"**/*.{ts,tsx}\"",
     "typecheck": "tsc --noEmit",
     "compare": "node scripts/compare-models.mjs",
-    "test:classifier": "node scripts/test-classifier.mjs"
+    "test:classifier": "node scripts/test-classifier.mjs",
+    "test:trim": "node --test lib/chat/trim.test.ts"
   },
   "dependencies": {
     "@ai-sdk/devtools": "^1.0.91",
@@ -56,7 +57,7 @@
   },
   "devDependencies": {
     "@tailwindcss/postcss": "^4",
-    "@types/node": "^20",
+    "@types/node": "^24.19.4",
     "@types/react": "^19",
     "@types/react-dom": "^19",
     "eslint": "^9",

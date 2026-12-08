@@ -43,4 +43,6 @@ npm install
 npm run dev
 ```
 
-Then open http://localhost:3000.
+Then open http://localhost:3000/chat. Replies stream in as they are written, and you can stop a reply or retry it.
+
+Conversations are saved in a local SQLite file at `.data/triageon.sqlite` (Node's built-in driver, so there is nothing to install), and they come back when you reload. Each turn sends the model only the newest messages that fit in about 4,000 tokens (`HISTORY_TOKEN_BUDGET` in `lib/chat/trim.ts`). Run `npm run test:trim` to test that trimming.
