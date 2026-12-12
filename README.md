@@ -45,4 +45,11 @@ npm run dev
 
 Then open http://localhost:3000/chat. Replies stream in as they are written, and you can stop a reply or retry it.
 
-Conversations are saved in a local SQLite file at `.data/triageon.sqlite` (Node's built-in driver, so there is nothing to install), and they come back when you reload. Each turn sends the model only the newest messages that fit in about 4,000 tokens (`HISTORY_TOKEN_BUDGET` in `lib/chat/trim.ts`). Run `npm run test:trim` to test that trimming.
+Conversations are saved in a local SQLite file at `.data/triageon.sqlite` (Node's built-in driver, so there is nothing to install), and they come back when you reload. Each turn sends the model only the newest messages that fit in about 4,000 tokens (`HISTORY_TOKEN_BUDGET` in `lib/chat/trim.ts`). Run `npm run test:chat` to test the trimming and the tool approval rules.
+
+The assistant can call two tools:
+
+- `lookupOrder(orderId)` reads an order from a mock order list (`lib/support/orders.ts`). Try orders 4411, 7710, 8023, 9150 and 5532.
+- `createTicket(summary, urgency)` opens a support ticket. The customer has to press **Create ticket** before it runs.
+
+With the dev server running, `npm run test:tools` sends 6 prompts and checks that the model calls a tool only when it should.

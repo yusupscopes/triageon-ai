@@ -12,7 +12,8 @@
     "typecheck": "tsc --noEmit",
     "compare": "node scripts/compare-models.mjs",
     "test:classifier": "node scripts/test-classifier.mjs",
-    "test:trim": "node --test lib/chat/trim.test.ts"
+    "test:chat": "node --test lib/chat/*.test.ts",
+    "test:tools": "node scripts/test-tools.mjs"
   },
   "dependencies": {
     "@ai-sdk/devtools": "^1.0.91",

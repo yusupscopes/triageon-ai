@@ -1,0 +1,38 @@
+[
+  {
+    "id": "order-status",
+    "message": "Where is my order 8023?",
+    "mustCall": ["lookupOrder"],
+    "mustNotCall": ["createTicket"]
+  },
+  {
+    "id": "order-with-hash",
+    "message": "can u check order #9150 pls, when does it arrive",
+    "mustCall": ["lookupOrder"],
+    "mustNotCall": ["createTicket"]
+  },
+  {
+    "id": "missing-item-ticket",
+    "message": "Order 7710 arrived with only 1 of the 2 mugs I paid for. Please get someone to send the missing one.",
+    "mustCall": ["createTicket"],
+    "mustNotCall": []
+  },
+  {
+    "id": "order-without-number",
+    "message": "Where is my order? It's been a week.",
+    "mustCall": [],
+    "mustNotCall": ["lookupOrder", "createTicket"]
+  },
+  {
+    "id": "how-to",
+    "message": "How do I change the email address on my account?",
+    "mustCall": [],
+    "mustNotCall": ["lookupOrder", "createTicket"]
+  },
+  {
+    "id": "praise",
+    "message": "Just wanted to say the new app update is great, thanks!",
+    "mustCall": [],
+    "mustNotCall": ["lookupOrder", "createTicket"]
+  }
+]

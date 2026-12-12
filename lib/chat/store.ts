@@ -14,9 +14,7 @@ export type ChatSummary = {
 
 export function loadChat(chatId: string): UIMessage[] {
   const rows = db
-    .prepare(
-      "SELECT message FROM messages WHERE chat_id = ? ORDER BY position"
-    )
+    .prepare("SELECT message FROM messages WHERE chat_id = ? ORDER BY position")
     .all(chatId) as { message: string }[]
   return rows.map((row) => JSON.parse(row.message) as UIMessage)
 }

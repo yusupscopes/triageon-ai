@@ -1,4 +1,4 @@
-// Run with: npm run test:trim  (Node strips the TypeScript types itself)
+// Run with: npm run test:chat  (Node strips the TypeScript types itself)
 import assert from "node:assert/strict"
 import { test } from "node:test"
 

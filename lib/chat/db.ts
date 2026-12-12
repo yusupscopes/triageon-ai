@@ -36,6 +36,17 @@ function open() {
 
     CREATE INDEX IF NOT EXISTS messages_by_chat
       ON messages (chat_id, position);
+
+    -- Support tickets the assistant opened after the customer confirmed.
+    CREATE TABLE IF NOT EXISTS tickets (
+      id         INTEGER PRIMARY KEY AUTOINCREMENT,
+      chat_id    TEXT NOT NULL,
+      summary    TEXT NOT NULL,
+      urgency    TEXT NOT NULL,
+      order_id   TEXT,
+      status     TEXT NOT NULL DEFAULT 'open',
+      created_at INTEGER NOT NULL
+    );
   `)
   return db
 }

@@ -13,6 +13,11 @@ export function estimateTokens(message: UIMessage) {
   for (const part of message.parts) {
     if (part.type === "text" || part.type === "reasoning") {
       chars += part.text.length
+    } else if (part.type.startsWith("tool-") || part.type === "dynamic-tool") {
+      // Tool calls and results go to the model too, as JSON.
+      const { input, output } = part as { input?: unknown; output?: unknown }
+      chars += JSON.stringify(input ?? null).length
+      chars += JSON.stringify(output ?? null).length
     }
   }
   return Math.ceil(chars / 4) + 4

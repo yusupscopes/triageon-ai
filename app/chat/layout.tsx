@@ -5,9 +5,7 @@ import { connection } from "next/server"
 import { buttonVariants } from "@/components/ui/button"
 import { listChats } from "@/lib/chat/store"
 
-export default async function ChatLayout({
-  children,
-}: LayoutProps<"/chat">) {
+export default async function ChatLayout({ children }: LayoutProps<"/chat">) {
   await connection()
   const chats = listChats()
 
@@ -17,7 +15,10 @@ export default async function ChatLayout({
         <Link
           href="/chat"
           prefetch={false}
-          className={buttonVariants({ variant: "outline", className: "w-full" })}
+          className={buttonVariants({
+            variant: "outline",
+            className: "w-full",
+          })}
         >
           <PlusIcon />
           New chat
